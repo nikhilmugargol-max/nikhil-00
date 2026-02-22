@@ -1,0 +1,48 @@
+<style>
+        /* HERO SECTION */
+        .hero{
+            height:80vh;
+            background:linear-gradient(rgba(0,0,0,0.5),
+                       rgba(0,0,0,0.5)),
+                       url("images/banner.jpg") center/cover;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:45px;
+            margin-bottom:15px;
+        }
+
+        .hero p{
+            font-size:18px;
+            margin-bottom:20px;
+        }
+
+        .hero button{
+            font-size:18px;
+            padding:12px 20px;
+        }
+
+        /* FEATURES */
+        .features{
+            display:flex;
+            justify-content:space-around;
+            flex-wrap:wrap;
+            padding:40px;
+            background:white;
+        }
+
+        .feature-box{
+            text-align:center;
+            width:250px;
+            margin:15px;
+        }
+
+        .feature-box h3{
+            color:#ff9900;
+        }
+    </style>

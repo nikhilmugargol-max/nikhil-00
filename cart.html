@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Nexcart</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .cart-container{
+            max-width:900px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th, td{
+            padding:12px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        th{
+            background:#111;
+            color:white;
+        }
+
+        .total{
+            text-align:right;
+            font-size:20px;
+            margin-top:20px;
+            font-weight:bold;
+        }
+
+        .empty{
+            text-align:center;
+            font-size:18px;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Nexcart</h2>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart 🛒</a>
+        <a href="login.html">Login</a>
+    </div>
+</nav>
+
+<!-- CART SECTION -->
+<div class="cart-container">
+
+    <h1>Your Shopping Cart</h1>
+
+    <table id="cartTable">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Price (₹)</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="cartItems">
+        </tbody>
+    </table>
+
+    <div class="total" id="totalPrice"></div>
+
+    <p class="empty" id="emptyMessage"></p>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Nexcart | All Rights Reserved</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+function loadCart(){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let cartItems = document.getElementById("cartItems");
+    let totalPrice = document.getElementById("totalPrice");
+    let emptyMessage = document.getElementById("emptyMessage");
+
+    cartItems.innerHTML = "";
+
+    if(cart.length === 0){
+        emptyMessage.innerText = "Your cart is empty 🛒";
+        totalPrice.innerText = "";
+        return;
+    }
+
+    emptyMessage.innerText = "";
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+
+        total += item.price;
+
+        let row = `
+            <tr>
+                <td>${item.product}</td>
+                <td>₹${item.price}</td>
+                <td>
+                    <button onclick="removeItem(${index})">
+                        Remove
+                    </button>
+                </td>
+            </tr>
+        `;
+
+        cartItems.innerHTML += row;
+    });
+
+    totalPrice.innerText = "Total: ₹" + total;
+}
+
+function removeItem(index){
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.splice(index,1);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    loadCart();
+}
+
+loadCart();
+
+</script>
+
+</body>
+</html>

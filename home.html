@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Nexcart</title>
+
+    <!-- COMMON CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* HERO SECTION */
+        .hero{
+            height:80vh;
+            background:linear-gradient(rgba(0,0,0,0.5),
+                       rgba(0,0,0,0.5)),
+                       url("https://m.media-amazon.com/images/I/714kpoETWtL._AC_UL480_FMwebp_QL65_.jpg") center/cover;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            text-align:center;
+        }
+
+        .hero h1{
+            font-size:45px;
+            margin-bottom:15px;
+        }
+
+        .hero p{
+            font-size:18px;
+            margin-bottom:20px;
+        }
+
+        .hero button{
+            font-size:18px;
+            padding:12px 20px;
+        }
+
+        /* FEATURES */
+        .features{
+            display:flex;
+            justify-content:space-around;
+            flex-wrap:wrap;
+            padding:40px;
+            background:white;
+        }
+
+        .feature-box{
+            text-align:center;
+            width:250px;
+            margin:15px;
+        }
+
+        .feature-box h3{
+            color:#ff9900;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Nexcart</h2>
+    <div>
+        <a href="home.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="cart.html">Cart 🛒</a>
+        <a href="login.html">Login</a>
+        <a href="form.html">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div>
+        <h1>Welcome to Nexcart</h1>
+        <p>Your one-stop shop for student essentials</p>
+        <a href="login.html">
+            <button>Shop Now</button>
+        </a>
+    </div>
+</section>
